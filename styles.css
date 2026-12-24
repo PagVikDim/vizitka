@@ -861,3 +861,279 @@ footer p {
         background-color: var(--accent);
     }
 }
+/* ===== MODAL (СТОРИБОРД + ПЕРЕКЛЮЧЕНИЕ ВНИЗУ) ===== */
+.case-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.case-modal.is-open {
+    display: flex;
+}
+
+.case-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 13, 13, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+.case-modal__content {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    width: 100%;
+    max-width: 760px;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    animation: modalIn 0.3s ease;
+    scroll-behavior: smooth;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.case-modal__close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1001;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.case-modal__close:hover {
+    background: var(--black);
+    transform: scale(1.08);
+}
+
+/* ===== ЛЕНТА-СТОРИБОРД ===== */
+.case-modal__story {
+    display: flex;
+    flex-direction: column;
+}
+
+.case-modal__cover {
+    width: 100%;
+    background: #e9e9e9;
+    border-bottom: 1px solid var(--line);
+}
+
+.case-modal__cover img {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: cover;
+    display: block;
+}
+
+.case-modal__story-text {
+    padding: 1.4rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+}
+
+.case-modal__meta {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.case-modal__title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+}
+
+.case-modal__text p {
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    color: #1f1f1f;
+}
+
+.case-modal__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+
+.case-modal__tags span {
+    font-size: 0.75rem;
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+}
+
+.case-modal__photos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.6rem;
+    background: var(--light-gray);
+}
+
+.case-modal__photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    background: #e9e9e9;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ===== ПЕРЕКЛЮЧЕНИЕ ВНИЗУ ===== */
+.case-modal__next {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 1.2rem 2rem;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.case-modal__next-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+.case-modal__next-preview {
+    width: 100%;
+    max-width: 340px;
+    border: 1px solid var(--line);
+    background: #e9e9e9;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: block;
+}
+
+.case-modal__next-preview:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.case-modal__next-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.case-modal__next-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.case-modal__next-meta {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-weight: 700;
+    text-align: center;
+}
+
+.case-modal__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+.case-modal__nav-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--black);
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.case-modal__nav-btn:hover {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+}
+
+.case-modal__counter {
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-weight: 600;
+    min-width: 44px;
+    text-align: center;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (min-width: 768px) {
+    .case-modal {
+        padding: 1.5rem;
+    }
+
+    .case-modal__content {
+        height: auto;
+        max-height: 90vh;
+        border: 1px solid var(--line);
+    }
+
+    .case-modal__story-text {
+        padding: 1.8rem 2rem;
+    }
+
+    .case-modal__title {
+        font-size: 2rem;
+    }
+
+    .case-modal__photos {
+        padding: 0.8rem;
+        gap: 0.8rem;
+    }
+
+    .case-modal__next {
+        padding: 2rem;
+    }
+}

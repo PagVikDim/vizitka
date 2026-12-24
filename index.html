@@ -159,7 +159,7 @@
 
             <!-- Главные кейсы -->
             <div class="cases-grid">
-                <article class="case-card case-card--wide">
+                <article class="case-card case-card--wide" data-case="htu-brand">
                     <div class="case-image">
                         <img src="images/case-htu-brand.jpg" alt="Визуальная система ХТУ" class="case-img">
                     </div>
@@ -175,7 +175,7 @@
                     </div>
                 </article>
 
-                <article class="case-card">
+                <article class="case-card" data-case="htu-site">
                     <div class="case-image">
                         <img src="images/case-htu-site.jpg" alt="Сайт ХТУ" class="case-img">
                     </div>
@@ -188,7 +188,7 @@
                     </div>
                 </article>
 
-                <article class="case-card">
+                <article class="case-card" data-case="druk">
                     <div class="case-image">
                         <img src="images/case-druk.jpg" alt="DRUK на RemaDays Warsaw" class="case-img">
                     </div>
@@ -201,7 +201,7 @@
                     </div>
                 </article>
 
-                <article class="case-card">
+                <article class="case-card" data-case="landing">
                     <div class="case-image">
                         <img src="images/case-landing.jpg" alt="Лендинг «Копирайтер»" class="case-img">
                     </div>
@@ -214,7 +214,7 @@
                     </div>
                 </article>
 
-                <article class="case-card">
+                <article class="case-card" data-case="souvenirs">
                     <div class="case-image">
                         <img src="images/case-souvenirs.jpg" alt="Сувенирная продукция «В гостях у Науки»" class="case-img">
                     </div>
@@ -227,7 +227,7 @@
                     </div>
                 </article>
 
-                <article class="case-card">
+                <article class="case-card" data-case="modernism">
                     <div class="case-image">
                         <img src="images/case-modernism.jpg" alt="Мерч «Херсонский модернизм»" class="case-img">
                     </div>
@@ -243,7 +243,7 @@
 
             <!-- Второй ряд -->
             <div class="cases-mini">
-                <article class="mini-card">
+                <article class="mini-card" data-case="mentality">
                     <div class="mini-image">
                         <img src="images/case-mentality.jpg" alt="Kherson Mentality" class="mini-img">
                     </div>
@@ -251,7 +251,7 @@
                     <p>Логотип и форма киберспортивной команды ХТУ. В знаке — шестерня и глаз дракона: технический университет + Dota 2.</p>
                 </article>
 
-                <article class="mini-card">
+                <article class="mini-card" data-case="women-union">
                     <div class="mini-image">
                         <img src="images/case-women-union.jpg" alt="Логотип отделения Союза женщин России" class="mini-img">
                     </div>
@@ -259,7 +259,7 @@
                     <p>Дополнительный логотип, стилистически подобный основному. Образ — полотно «У камина» И. Н. Крамского. Применяется на сайте регионального филиала, в соцсетях и полиграфии.</p>
                 </article>
 
-                <article class="mini-card">
+                <article class="mini-card" data-case="mood">
                     <div class="mini-image">
                         <img src="images/case-mood.jpg" alt="Веб-сервис «Заказ настроения»" class="mini-img">
                     </div>
@@ -382,6 +382,33 @@
     <button class="scroll-top" id="scrollTopBtn" aria-label="Наверх">
         <i class="fas fa-rocket"></i>
     </button>
+
+    <!-- Модальное окно кейса (сториборд) -->
+    <div class="case-modal" id="caseModal" aria-hidden="true">
+        <div class="case-modal__overlay"></div>
+
+        <div class="case-modal__content" role="dialog" aria-modal="true">
+            <button class="case-modal__close" id="caseModalClose" aria-label="Закрыть">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Вертикальная лента: обложка → текст → остальные фото -->
+            <div class="case-modal__story" id="caseModalStory">
+                <!-- JS наполняет -->
+            </div>
+
+            <!-- Навигация между кейсами (фиксированная, не часть ленты) -->
+            <div class="case-modal__nav">
+                <button id="caseModalPrev" class="case-modal__nav-btn" aria-label="Предыдущий кейс">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <span class="case-modal__counter" id="caseModalCounter"></span>
+                <button id="caseModalNext" class="case-modal__nav-btn" aria-label="Следующий кейс">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
