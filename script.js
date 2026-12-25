@@ -173,7 +173,13 @@ const CASES = {
         images: [
             'images/case-htu-brand.jpg',
             'images/case-htu-brand-2.jpg',
-            'images/case-htu-brand-3.jpg'
+            'images/case-htu-brand-3.jpg',
+            'images/case-htu-brand-4.jpg',
+            'images/case-htu-brand-5.jpg',
+            'images/case-htu-brand-6.jpg',
+            'images/case-htu-brand-7.jpg',
+            'images/case-htu-brand-8.jpg',
+            'images/case-htu-brand-9.jpg'
         ],
         text: `<p><strong>Задача:</strong> логотип и фирменный стиль университета — минималистичный, адаптивный, в цветах, близких к российскому флагу.</p>
                <p><strong>Решение:</strong> в знаке зашифрованы «%» и две точки на одной прямой — метафора помощи студенту в выборе направления. Дополнительный слой — буквица «Херъ». Шрифт — Golos Text.</p>
@@ -209,7 +215,8 @@ const CASES = {
         title: 'Лендинг «Копирайтер»',
         meta: '2023 · Веб, UI',
         images: [
-            'images/case-landing.jpg'
+            'images/case-landing.jpg',
+            'images/case-landing-2.jpg'
         ],
         text: `<p><strong>Клиент:</strong> АртМастерс «Развивайся в профессии».</p>
                <p><strong>Решение:</strong> образ копирайтера — через В. Маяковского; стилистика русского конструктивизма; заголовки — Rodchenko, текст — PT Root.</p>

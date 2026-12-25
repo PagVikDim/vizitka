@@ -819,13 +819,12 @@ footer p {
     .case-image {
         height: 230px;
     }
-
-    .case-card--wide {
-        grid-column: span 2;
+    .cases-grid {
+        align-items: stretch;
     }
 
-    .case-card--wide .case-image {
-        height: 260px;
+    .case-card {
+        height: 100%;
     }
 }
 
@@ -994,8 +993,8 @@ footer p {
 .case-modal__photos {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 0.6rem;
+    gap: 0;
+    padding: 0;
     background: var(--light-gray);
 }
 
@@ -1004,19 +1003,29 @@ footer p {
     height: auto;
     display: block;
     object-fit: contain;
-    background: #e9e9e9;
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    border: 0px solid rgba(0, 0, 0, 0.06);
 }
 
 /* ===== ПЕРЕКЛЮЧЕНИЕ ВНИЗУ ===== */
 .case-modal__next {
     border-top: 1px solid var(--line);
-    padding: 1.5rem 1.2rem 2rem;
+    padding: 1.5rem 1.2rem 2.5rem; /* нижний отступ побольше */
     background: var(--white);
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.25rem;
+}
+
+.case-modal__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 0.8rem;
+    margin-top: 0 rem;
+    margin-bottom: 0.5rem; /* дополнительный отступ под кнопками */
+    padding-bottom: 0.5rem;
 }
 
 .case-modal__next-label {
@@ -1111,7 +1120,7 @@ body.modal-open {
 /* ===== АДАПТИВ ===== */
 @media (min-width: 768px) {
     .case-modal {
-        padding: 1.5rem;
+        padding: 2rem 2rem 2.5rem;
     }
 
     .case-modal__content {
@@ -1129,8 +1138,8 @@ body.modal-open {
     }
 
     .case-modal__photos {
-        padding: 0.8rem;
-        gap: 0.8rem;
+        padding: 0rem;
+        gap: 0rem;
     }
 
     .case-modal__next {
