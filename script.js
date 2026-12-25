@@ -191,7 +191,9 @@ const CASES = {
         meta: '2023 · Веб-дизайн',
         images: [
             'images/case-htu-site.jpg',
-            'images/case-htu-site-2.jpg'
+            'images/case-htu-site-2.jpg',
+            'images/case-htu-site-3.jpg',
+            'images/case-htu-site-4.jpg',
         ],
         text: `<p><strong>Задача:</strong> макет десктопа и мобильной версии; минимализм, адаптив, версия для слабовидящих, нормы для образовательных сайтов.</p>
                <p><strong>Роль:</strong> UX-структура, UI-макет, адаптив, подготовка к вёрстке.</p>
@@ -204,7 +206,10 @@ const CASES = {
         images: [
             'images/case-druk.jpg',
             'images/case-druk-2.jpg',
-            'images/case-druk-3.jpg'
+            'images/case-druk-3.jpg',
+            'images/case-druk-4.jpg',
+            'images/case-druk-5.jpg',
+            'images/case-druk-6.jpg'
         ],
         text: `<p><strong>Клиент:</strong> Денис Бояркин, DRUK Engine — цифровой инструмент для автоматизации типографий.</p>
                <p><strong>Задача:</strong> визуальное сопровождение стенда на выставке RemaDays Warsaw в стиле DRUK с логотипом, стилем и маскотом.</p>
@@ -230,7 +235,9 @@ const CASES = {
             'images/case-souvenirs.jpg',
             'images/case-souvenirs-2.jpg',
             'images/case-souvenirs-3.jpg',
-            'images/case-souvenirs-4.jpg'
+            'images/case-souvenirs-4.jpg',
+            'images/case-souvenirs-5.jpg',
+            'images/case-souvenirs-6.jpg'
         ],
         text: `<p><strong>Клиент:</strong> ФГБОУ ВО «Херсонский технический университет».</p>
                <p><strong>Решение:</strong> иллюстрации сочетают космическую тематику и русские народные сказки. Рисунки выполнены в Krita на графическом планшете, стилизованы под графику советской научной фантастики: чёрно-белые с единственным ярким малиновым акцентом.</p>
