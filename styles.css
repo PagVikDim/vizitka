@@ -664,7 +664,18 @@ nav {
     justify-content: center;
     padding: 6px;
     flex-shrink: 0;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+     overflow: hidden; /* важно */
+}
+/* ограничиваем всё, что библиотека вставит внутрь */
+.qr-image img,
+.qr-image canvas,
+.qr-image svg {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .qr-image:hover {
