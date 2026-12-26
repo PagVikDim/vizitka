@@ -159,7 +159,7 @@
 
             <!-- Главные кейсы -->
             <div class="cases-grid">
-                <article class="case-card case-card--wide" data-case="htu-brand">
+                <article class="case-card" data-case="htu-brand">
                     <div class="case-image">
                         <img src="images/case-htu-brand.jpg" alt="Визуальная система ХТУ" class="case-img">
                     </div>
@@ -363,10 +363,9 @@
             </div>
 
             <div class="qr-block">
-                <div class="qr-placeholder">
-                    <i class="fas fa-qrcode"></i>
-                    <span>QR-код на Dprofile</span>
-                </div>
+               <a href="https://dprofile.ru/v.pagels" target="_blank" rel="noopener noreferrer" class="qr-image" aria-label="Профиль на Dprofile">
+               <img src="images/qr-dprofile.png" alt="QR-код на профиль Dprofile" class="qr-img">
+               </a>
                 <p>Наведите камеру, чтобы открыть профиль на Dprofile.</p>
             </div>
         </section>
@@ -392,20 +391,8 @@
                 <i class="fas fa-times"></i>
             </button>
 
-            <!-- Вертикальная лента: обложка → текст → остальные фото -->
             <div class="case-modal__story" id="caseModalStory">
-                <!-- JS наполняет -->
-            </div>
-
-            <!-- Навигация между кейсами (фиксированная, не часть ленты) -->
-            <div class="case-modal__nav">
-                <button id="caseModalPrev" class="case-modal__nav-btn" aria-label="Предыдущий кейс">
-                    <i class="fas fa-arrow-left"></i>
-                </button>
-                <span class="case-modal__counter" id="caseModalCounter"></span>
-                <button id="caseModalNext" class="case-modal__nav-btn" aria-label="Следующий кейс">
-                    <i class="fas fa-arrow-right"></i>
-                </button>
+                <!-- JS наполняет: обложка → текст → остальные фото → блок следующего проекта -->
             </div>
         </div>
     </div>

@@ -249,7 +249,14 @@ const CASES = {
         meta: '2019 · Коллажи, графика',
         images: [
             'images/case-modernism.jpg',
-            'images/case-modernism-2.jpg'
+            'images/case-modernism-2.jpg',
+            'images/case-modernism-3.jpg',
+            'images/case-modernism-4.jpg',
+            'images/case-modernism-5.jpg',
+            'images/case-modernism-6.jpg',
+            'images/case-modernism-7.jpg',
+            'images/case-modernism-8.jpg',
+            'images/case-modernism-9.jpg'
         ],
         text: `<p><strong>Клиент:</strong> проект «Херсонский модернизм назад в будущее».</p>
                <p><strong>Роль:</strong> редактирование и ретушь фотографий, разработка коллажей, подготовка макетов для печати.</p>
@@ -260,7 +267,8 @@ const CASES = {
         title: 'Kherson Mentality',
         meta: '2026 · Брендинг',
         images: [
-            'images/case-mentality.jpg'
+            'images/case-mentality.jpg',
+            'images/case-mentality-2.jpg'
         ],
         text: `<p>Логотип и форма киберспортивной команды ХТУ. В знаке — шестерня и глаз дракона: технический университет + Dota 2.</p>`,
         tags: ['Логотип', 'Киберспорт']
@@ -269,7 +277,9 @@ const CASES = {
         title: 'Союз женщин России',
         meta: '2024 · Брендинг',
         images: [
-            'images/case-women-union.jpg'
+            'images/case-women-union.jpg',
+            'images/case-women-union-2.jpg',
+            'images/case-women-union-3.jpg'
         ],
         text: `<p>Дополнительный логотип, стилистически подобный основному. Образ — полотно «У камина» И. Н. Крамского. Применяется на сайте регионального филиала, в соцсетях и полиграфии.</p>`,
         tags: ['Логотип', 'Брендинг']
@@ -279,7 +289,19 @@ const CASES = {
         meta: '2023 · UI/UX',
         images: [
             'images/case-mood.jpg',
-            'images/case-mood-2.jpg'
+            'images/case-mood-2.jpg',
+            'images/case-mood-3.jpg',
+            'images/case-mood-4.jpg',
+            'images/case-mood-5.jpg',
+            'images/case-mood-6.jpg',
+            'images/case-mood-7.jpg',
+            'images/case-mood-8.jpg',
+            'images/case-mood-9.jpg',
+            'images/case-mood-10.jpg',
+            'images/case-mood-11.jpg',
+            'images/case-mood-12.jpg',
+            'images/case-mood-13.jpg',
+            'images/case-mood-14.jpg'
         ],
         text: `<p>Практическое задание квалификационного этапа ArtMasters (компетенция «веб-дизайнер»), срок — 5 дней. Каталог «пакетов настроения», ручная настройка, десктоп/мобайл, светлая и тёмная темы.</p>`,
         tags: ['UI/UX', 'ArtMasters', 'Веб-сервис']

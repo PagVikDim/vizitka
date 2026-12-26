@@ -654,26 +654,30 @@ nav {
     gap: 1rem;
     flex-wrap: wrap;
 }
-
-.qr-placeholder {
-    width: 110px;
-    height: 110px;
+.qr-image {
+    width: 140px;
+    height: 140px;
     border: 1px solid var(--line);
+    background: var(--white);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.3rem;
-    background: var(--light-gray);
-    font-size: 0.7rem;
-    text-align: center;
-    padding: 0.4rem;
+    padding: 6px;
+    flex-shrink: 0;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.qr-placeholder i {
-    font-size: 2rem;
+.qr-image:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
 }
 
+.qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
 .qr-block p {
     font-size: 0.9rem;
     color: var(--gray);
