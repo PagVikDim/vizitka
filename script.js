@@ -1,4 +1,4 @@
-// Тонкий звёздный фон (оставлен ваш каркас, но визуал — под светлую тему dprofile)
+/* ===== ЗВЁЗДНЫЙ ФОН ===== */
 function createStars() {
     const starsContainer = document.getElementById('stars-container');
     if (!starsContainer) return;
@@ -25,14 +25,12 @@ function createStars() {
     }
 }
 
-// Плавная навигация
+/* ===== ПЛАВНАЯ НАВИГАЦИЯ ===== */
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', function (e) {
         e.preventDefault();
 
-        document.querySelectorAll('.nav-link').forEach(item => {
-            item.classList.remove('active');
-        });
+        document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
         this.classList.add('active');
 
         const targetId = this.getAttribute('href');
@@ -48,7 +46,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
-// Появление секций
+/* ===== ПОЯВЛЕНИЕ СЕКЦИЙ ===== */
 function revealSections() {
     const sections = document.querySelectorAll('.section');
     const windowHeight = window.innerHeight;
@@ -56,7 +54,6 @@ function revealSections() {
 
     sections.forEach(section => {
         const sectionTop = section.getBoundingClientRect().top;
-
         if (sectionTop < windowHeight - revealPoint) {
             section.classList.add('visible');
             section.classList.remove('hidden');
@@ -64,19 +61,14 @@ function revealSections() {
     });
 }
 
-// Кнопка наверх
+/* ===== КНОПКА НАВЕРХ ===== */
 const scrollTopBtn = document.getElementById('scrollTopBtn');
 
 function toggleScrollButton() {
     if (!scrollTopBtn) return;
-    if (window.pageYOffset > 300) {
-        scrollTopBtn.style.display = 'flex';
-    } else {
-        scrollTopBtn.style.display = 'none';
-    }
+    scrollTopBtn.style.display = window.pageYOffset > 300 ? 'flex' : 'none';
 }
 
-// Throttle-обработчик скролла
 let scrollTimeout;
 window.addEventListener('scroll', function () {
     if (!scrollTimeout) {
@@ -101,9 +93,7 @@ window.addEventListener('scroll', function () {
 
             navLinks.forEach(link => {
                 link.classList.remove('active');
-                if (link.getAttribute('href') === currentSectionId) {
-                    link.classList.add('active');
-                }
+                if (link.getAttribute('href') === currentSectionId) link.classList.add('active');
             });
 
             scrollTimeout = null;
@@ -111,33 +101,25 @@ window.addEventListener('scroll', function () {
     }
 });
 
-// Кнопка возврата в начало
 if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', function () {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 
-// Тач-устройства
+/* ===== ТАЧ-УСТРОЙСТВА ===== */
 if ('ontouchstart' in window) {
     document.body.classList.add('touch-device');
-
     document.querySelectorAll('.nav-link').forEach(link => {
         link.style.minHeight = '44px';
     });
 }
 
-// Поворот экрана
+/* ===== ПОВОРОТ / РЕСАЙЗ ===== */
 window.addEventListener('orientationchange', function () {
-    setTimeout(function () {
-        createStars();
-    }, 300);
+    setTimeout(createStars, 300);
 });
 
-// Resize с debounce
 let resizeTimeout;
 window.addEventListener('resize', function () {
     clearTimeout(resizeTimeout);
@@ -147,7 +129,7 @@ window.addEventListener('resize', function () {
     }, 250);
 });
 
-// Инициализация
+/* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 document.addEventListener('DOMContentLoaded', function () {
     createStars();
     revealSections();
@@ -161,11 +143,11 @@ document.addEventListener('DOMContentLoaded', function () {
     toggleScrollButton();
 });
 
-// Экономия данных
 if ('connection' in navigator && navigator.connection.saveData === true) {
     console.log('Режим экономии данных активирован');
 }
-/* ===== ДАННЫЕ КЕЙСОВ ===== */
+
+/* ===== ДАННЫЕ КЕЙСОВ И ДОКУМЕНТОВ ===== */
 const CASES = {
     'htu-brand': {
         title: 'Визуальная система ХТУ',
@@ -193,7 +175,7 @@ const CASES = {
             'images/case-htu-site.jpg',
             'images/case-htu-site-2.jpg',
             'images/case-htu-site-3.jpg',
-            'images/case-htu-site-4.jpg',
+            'images/case-htu-site-4.jpg'
         ],
         text: `<p><strong>Задача:</strong> макет десктопа и мобильной версии; минимализм, адаптив, версия для слабовидящих, нормы для образовательных сайтов.</p>
                <p><strong>Роль:</strong> UX-структура, UI-макет, адаптив, подготовка к вёрстке.</p>
@@ -305,6 +287,60 @@ const CASES = {
         ],
         text: `<p>Практическое задание квалификационного этапа ArtMasters (компетенция «веб-дизайнер»), срок — 5 дней. Каталог «пакетов настроения», ручная настройка, десктоп/мобайл, светлая и тёмная темы.</p>`,
         tags: ['UI/UX', 'ArtMasters', 'Веб-сервис']
+    },
+
+    /* ===== ДОКУМЕНТЫ И НАГРАДЫ ===== */
+    'doc-letter': {
+        title: 'Благодарственное письмо министра культуры',
+        meta: 'Награда',
+        images: [
+            'images/doc-letter.jpg',
+            'images/doc-letter-2.jpg'
+        ],
+        text: `<p>Благодарственное письмо от министра культуры Херсонской области за вклад в развитие художественной культуры региона.</p>`,
+        tags: ['Награда', 'Благодарность']
+    },
+    'doc-artmasters': {
+        title: 'Проекты ArtMasters',
+        meta: 'Награда',
+        images: [
+            'images/doc-artmasters.jpg',
+            'images/doc-artmasters-2.jpg',
+            'images/doc-artmasters-3.jpg'
+        ],
+        text: `<p>Образовательные проекты от Академии «АртМастерс».</p>`,
+        tags: ['Награда', 'Благодарность']
+    },
+    'doc-conference': {
+        title: 'Грамота научной конференции',
+        meta: 'Награда',
+        images: [
+            'images/doc-conference.jpg',
+            'images/doc-conference-2.jpg'
+        ],
+        text: `<p>Грамота об участии в научной конференции.</p>`,
+        tags: ['Грамота', 'Наука']
+    },
+    'doc-tavrida': {
+        title: 'Сертификат «Таврида Арт»',
+        meta: '2025 · Курсы',
+        images: [
+            'images/doc-tavrida.jpg',
+            'images/doc-tavrida-2.jpg',
+            'images/doc-tavrida-3.jpg'
+        ],
+        text: `<p>Сертификаты об успешном прохождении образовательных программ арт-кластера «Таврида Арт».</p>`,
+        tags: ['Сертификат', 'Таврида']
+    },
+    'doc-golden-flea': {
+        title: 'Конкурс «Золотая Блоха», 2026',
+        meta: '2026 · Конкурс',
+        images: [
+            'images/doc-golden-flea.jpg',
+            'images/doc-golden-flea-2.jpg',
+        ],
+        text: `<p>Участие во Всероссийской выставке-конкурсе товарных знаков «Золотая Блоха», 2026.</p>`,
+        tags: ['Конкурс', 'Товарный знак']
     }
 };
 
@@ -313,16 +349,12 @@ const CASE_ORDER = Object.keys(CASES);
 /* ===== ЭЛЕМЕНТЫ МОДАЛКИ ===== */
 const modal = document.getElementById('caseModal');
 const modalStory = document.getElementById('caseModalStory');
-const modalCounter = document.getElementById('caseModalCounter');
 const modalClose = document.getElementById('caseModalClose');
-const modalPrev = document.getElementById('caseModalPrev');
-const modalNext = document.getElementById('caseModalNext');
 
 let currentCaseKey = null;
 let currentCaseIndex = 0;
 
-
-/* ===== РЕНДЕР КЕЙСА (сториборд + блок следующего проекта) ===== */
+/* ===== РЕНДЕР КЕЙСА ===== */
 function renderCase(caseKey) {
     const data = CASES[caseKey];
     if (!data) return;
@@ -333,18 +365,19 @@ function renderCase(caseKey) {
     const cover = data.images && data.images.length ? data.images[0] : '';
     const restPhotos = data.images && data.images.length > 1 ? data.images.slice(1) : [];
 
-    const photosHtml = restPhotos
-        .map(src => `<img src="${src}" alt="${data.title}" class="case-modal__photo" loading="lazy">`)
-        .join('');
+    const isDoc = caseKey.startsWith('doc-');
 
-    // Следующий проект (по кругу)
+const photosHtml = restPhotos
+    .map(src => `<img src="${src}" alt="${data.title}" class="case-modal__photo${isDoc ? ' case-modal__photo--doc' : ''}" loading="lazy">`)
+    .join('');
+
     const nextIndex = (currentCaseIndex + 1) % CASE_ORDER.length;
     const nextKey = CASE_ORDER[nextIndex];
     const nextData = CASES[nextKey];
     const nextCover = nextData && nextData.images && nextData.images.length ? nextData.images[0] : '';
 
     modalStory.innerHTML = `
-        ${cover ? `<div class="case-modal__cover"><img src="${cover}" alt="${data.title}"></div>` : ''}
+        ${cover ? `<div class="case-modal__cover${isDoc ? ' case-modal__cover--doc' : ''}"><img src="${cover}" alt="${data.title}"></div>` : ''}
 
         <div class="case-modal__story-text">
             <div class="case-modal__meta">${data.meta}</div>
@@ -367,11 +400,18 @@ function renderCase(caseKey) {
             <div class="case-modal__next-meta">${nextData ? nextData.meta : ''}</div>
             <div class="case-modal__next-title">${nextData ? nextData.title : ''}</div>
 
+            <div class="case-modal__nav">
+                <button id="caseModalPrev" class="case-modal__nav-btn" type="button" aria-label="Предыдущий проект">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <span class="case-modal__counter">${currentCaseIndex + 1} / ${CASE_ORDER.length}</span>
+                <button id="caseModalNext" class="case-modal__nav-btn" type="button" aria-label="Следующий проект">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
             </div>
         </div>
     `;
 
-    // Обработчики после рендера
     const nextPreview = document.getElementById('caseModalNextPreview');
     const prevBtn = document.getElementById('caseModalPrev');
     const nextBtn = document.getElementById('caseModalNext');
@@ -380,7 +420,6 @@ function renderCase(caseKey) {
     if (prevBtn) prevBtn.addEventListener('click', showPrevCase);
     if (nextBtn) nextBtn.addEventListener('click', showNextCase);
 
-    // Сброс скролла наверх при смене кейса
     const content = modal.querySelector('.case-modal__content');
     if (content) content.scrollTop = 0;
 }
@@ -399,7 +438,7 @@ function closeCaseModal() {
     document.body.classList.remove('modal-open');
 }
 
-/* ===== НАВИГАЦИЯ ПО КЕЙСАМ ===== */
+/* ===== ПЕРЕКЛЮЧЕНИЕ ===== */
 function showPrevCase() {
     currentCaseIndex = (currentCaseIndex - 1 + CASE_ORDER.length) % CASE_ORDER.length;
     renderCase(CASE_ORDER[currentCaseIndex]);
@@ -410,17 +449,36 @@ function showNextCase() {
     renderCase(CASE_ORDER[currentCaseIndex]);
 }
 
-/* ===== ОБРАБОТЧИКИ КАРТОЧЕК ===== */
+/* ===== КАРТОЧКИ КЕЙСОВ И ДОКУМЕНТОВ ===== */
 document.querySelectorAll('[data-case]').forEach(card => {
     card.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
-        const key = this.getAttribute('data-case');
-        openCaseModal(key);
+        openCaseModal(this.getAttribute('data-case'));
     });
     card.style.cursor = 'pointer';
 });
 
-/* ===== ОБРАБОТЧИКИ МОДАЛКИ ===== */
+/* ===== БЕЙДЖ → СКРОЛЛ + ОТКРЫТИЕ ПИСЬМА ===== */
+document.querySelectorAll('.badge-link[data-case]').forEach(link => {
+    link.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const key = this.getAttribute('data-case');
+        const target = document.getElementById('docs');
+
+        if (target) {
+            const navHeight = document.querySelector('nav')?.offsetHeight || 0;
+            window.scrollTo({
+                top: target.offsetTop - navHeight - 10,
+                behavior: 'smooth'
+            });
+        }
+
+        setTimeout(() => openCaseModal(key), 350);
+    });
+});
+
+/* ===== ЗАКРЫТИЕ ===== */
 if (modalClose) modalClose.addEventListener('click', closeCaseModal);
 
 const modalOverlay = document.querySelector('.case-modal__overlay');
