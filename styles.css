@@ -1,8 +1,48 @@
+/* ===== ШРИФТ GOLOS TEXT ===== */
+@font-face {
+    font-family: 'Golos Text';
+    src: url('fonts/GolosText-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Golos Text';
+    src: url('fonts/GolosText-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Golos Text';
+    src: url('fonts/GolosText-DemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Golos Text';
+    src: url('fonts/GolosText-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Golos Text';
+    src: url('fonts/GolosText-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Golos Text', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 :root {
@@ -22,7 +62,9 @@ body {
     overflow-x: hidden;
     min-height: 100vh;
     font-size: 16px;
+    font-family: 'Golos Text', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.55;
+    
 }
 
 /* Звёздный фон (слабая подложка, как на dprofile) */
@@ -92,8 +134,8 @@ body {
 .hero h1 {
     font-size: 2.4rem;
     line-height: 1.02;
-    font-weight: 800;
-    letter-spacing: -1px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
     margin-bottom: 1rem;
 }
 
@@ -184,14 +226,14 @@ nav {
 
 .section-index {
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--accent);
     letter-spacing: 1px;
 }
 
 .section h2 {
     font-size: 1.8rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.5px;
 }
 
@@ -225,7 +267,7 @@ nav {
     color: var(--white);
     padding: 0.4rem 0.8rem;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -396,7 +438,7 @@ nav {
 .case-image::before {
     content: '\f03e';
     font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
+    font-weight: 600;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -431,7 +473,7 @@ nav {
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 0.4rem;
 }
 
@@ -486,7 +528,7 @@ nav {
 .mini-image::before {
     content: '\f03e';
     font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
+    font-weight: 600;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -710,7 +752,7 @@ footer {
 }
 
 .footer-name {
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 1px;
     font-size: 0.95rem;
 }
@@ -973,13 +1015,13 @@ footer p {
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 0.4rem;
 }
 
 .case-modal__title {
     font-size: 1.6rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.5px;
     line-height: 1.15;
     margin-bottom: 0.8rem;
